@@ -1,0 +1,163 @@
+{
+  "info": {
+    "_postman_id": "a7b8c9d0-1234-4567-89ab-cdef01234567",
+    "name": "Collaborative To-Do List REST API",
+    "description": "Complete REST API collection for the Collaborative To-Do List application (CSE 230 Week 7 Assignment).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "taskId",
+      "value": "REPLACE_WITH_TASK_ID",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Task (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Finish CSE 230 REST API Assignment\",\n  \"description\": \"Implement CRUD endpoints, validation, and MongoDB persistence\",\n  \"isCompleted\": false,\n  \"dueDate\": \"2026-12-20T23:59:59.000Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        },
+        "description": "Creates a new task. Returns 201 Created with the created task object, or 400 Bad Request if validation fails."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get All Tasks (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ]
+        },
+        "description": "Retrieves an array of all tasks stored in the database."
+      },
+      "response": []
+    },
+    {
+      "name": "2b. Get Completed Tasks (GET with Filter)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks?completed=true",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "completed",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Retrieves only tasks where isCompleted is true."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Single Task by ID (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        },
+        "description": "Fetches a single task by its unique ID. Returns 200 OK or 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Update Task (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Finish CSE 230 REST API Assignment (Reviewed)\",\n  \"isCompleted\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        },
+        "description": "Updates an existing task by ID. Also supports PUT /api/tasks/:id. Returns 200 OK with the updated task, or 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Delete Task (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tasks",
+            "{{taskId}}"
+          ]
+        },
+        "description": "Deletes a task by ID. Returns 200 OK upon successful deletion, or 404 Not Found."
+      },
+      "response": []
+    }
+  ]
+}
